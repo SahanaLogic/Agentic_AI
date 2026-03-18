@@ -10,10 +10,8 @@ from research_tool import get_top_research_papers
 
 def research_agent(topic: str, model: str = "openai/gpt-4o-mini") -> Dict[str, Any]:
     """Generate a comprehensive research essay from academic papers."""
-    #api_key = os.getenv("OPENROUTER_API_KEY")
-    api_key = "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"
+    api_key = os.getenv("OPENROUTER_API_KEY")
     if not api_key:
-        print("ERROR: OPENROUTER_API_KEY not set!")
         return {"error": "OPENROUTER_API_KEY environment variable not set"}
     
     print(f"Fetching research papers on: {topic}...")
@@ -73,8 +71,6 @@ def reflect_and_rewrite(report: Dict[str, Any], model: str = "openai/gpt-4o-mini
         Dict[str, Any]: Updated report with improved essay
     """
     api_key = os.getenv("OPENROUTER_API_KEY")
-    if not api_key:
-        api_key = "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"
     
     original_essay = report.get("essay", "")
     topic = report.get("topic", "")
